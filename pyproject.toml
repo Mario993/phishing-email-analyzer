@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phish-analyzer"
+version = "1.0.0"
+description = "Triage suspicious e-mails (.eml): SPF/DKIM/DMARC, lookalike domains, deceptive links, risky attachments, IOC extraction."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mario Kujundžić" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+phish-analyze = "phish_analyzer.cli:main"
+
+[tool.setuptools]
+packages = ["phish_analyzer"]

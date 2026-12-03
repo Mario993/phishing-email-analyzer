@@ -1,0 +1,23 @@
+Return-Path: <news@spotify.com>
+Received: from mail.spotify.com (mail.spotify.com [198.51.100.20])
+	by mx.example.org with ESMTPS id abc123; Tue, 01 Dec 2026 09:12:01 +0100
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=spotify.com; dkim=pass header.d=spotify.com; dmarc=pass header.from=spotify.com
+From: Spotify <news@spotify.com>
+To: mario@example.org
+Subject: Your 2026 Wrapped is here
+Date: Tue, 01 Dec 2026 09:12:00 +0100
+Message-ID: <wrapped-2026@spotify.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset="utf-8"
+
+Your year in music is ready. Open it here: https://www.spotify.com/wrapped
+
+--b1
+Content-Type: text/html; charset="utf-8"
+
+<html><body><p>Your year in music is ready.</p>
+<a href="https://www.spotify.com/wrapped">See your Wrapped on spotify.com</a></body></html>
+--b1--

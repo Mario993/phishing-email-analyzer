@@ -1,0 +1,30 @@
+Return-Path: <billing@dhl-parcel-notice.com>
+Received: from relay.dhl-parcel-notice.com (relay.dhl-parcel-notice.com [192.0.2.77])
+	by mx.example.org with ESMTP id q77; Thu, 03 Dec 2026 07:05:44 +0100
+Authentication-Results: mx.example.org; spf=softfail smtp.mailfrom=dhl-parcel-notice.com; dkim=fail header.d=dhl-parcel-notice.com; dmarc=fail header.from=dhl-parcel-notice.com
+From: DHL Express <billing@dhl-parcel-notice.com>
+To: mario@example.org
+Subject: Final notice: invoice for undelivered parcel
+Date: Thu, 03 Dec 2026 07:05:40 +0100
+Message-ID: <inv-55210@dhl-parcel-notice.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="b3"
+
+--b3
+Content-Type: text/plain; charset="utf-8"
+
+Your parcel could not be delivered. Payment failed. Please open the attached invoice immediately.
+
+--b3
+Content-Type: application/octet-stream; name="Invoice_55210.pdf.exe"
+Content-Disposition: attachment; filename="Invoice_55210.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVotcGxhY2Vob2xkZXI6IGhhcm1sZXNzIHNhbXBsZSBieXRlcywgbm90IGEgcmVhbCBleGVjdXRhYmxlCg==
+--b3
+Content-Type: application/zip; name="shipping_label.zip"
+Content-Disposition: attachment; filename="shipping_label.zip"
+Content-Transfer-Encoding: base64
+
+UEstcGxhY2Vob2xkZXI6IGhhcm1sZXNzIHNhbXBsZSBieXRlcwo=
+--b3--
