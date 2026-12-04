@@ -54,6 +54,7 @@ cd phishing-email-analyzer
 pip install -e ".[dev]"
 
 phish-analyze samples/*.eml                       # text report
+phish-analyze ~/Downloads                          # every .eml file in a folder
 phish-analyze suspicious.eml --json               # JSON for a SOAR / ticketing integration
 phish-analyze suspicious.eml --markdown reports/  # Markdown report to attach to the case
 phish-analyze inbox/*.eml --iocs iocs.txt         # all IOCs, one per line

@@ -11,19 +11,36 @@ from .report import analyze, to_markdown, to_text
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="phish-analyze", description="Analyze a suspicious .eml file for phishing indicators.")
-    ap.add_argument("emails", nargs="+", help="one or more .eml files")
+    ap.add_argument("emails", nargs="+", help="one or more .eml files, or a folder containing .eml files")
     ap.add_argument("--json", action="store_true", help="print JSON instead of text")
     ap.add_argument("--markdown", metavar="DIR", help="write a Markdown report per e-mail into DIR")
     ap.add_argument("--iocs", metavar="FILE", help="write all IOCs (one per line) to FILE, e.g. for ioc-enrichment-case-tracker")
     ap.add_argument("--fail-on", choices=["suspicious", "phishing"], help="exit with code 2 if any e-mail reaches this verdict")
     args = ap.parse_args(argv)
 
+    paths: list[Path] = []
+    for item in args.emails:
+        p = Path(item)
+        if p.is_dir():
+            found = sorted(p.glob("*.eml"))
+            if not found:
+                print(f"No .eml files found in folder {p}", file=sys.stderr)
+            paths.extend(found)
+        elif p.is_file():
+            paths.append(p)
+        else:
+            print(f"File not found: {p}", file=sys.stderr)
+    if not paths:
+        print("Nothing to analyze. Pass the full path to a .eml file, e.g. "
+              '"C:\\Users\\you\\Downloads\\message.eml"', file=sys.stderr)
+        return 1
+
     worst = 0
     all_iocs: list[str] = []
-    for path in args.emails:
+    for path in paths:
         report = analyze(parse_file(path))
         print(report.to_json() if args.json else to_text(report))
-        if not args.json and len(args.emails) > 1:
+        if not args.json and len(paths) > 1:
             print("-" * 60)
         if args.markdown:
             out = Path(args.markdown)

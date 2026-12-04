@@ -60,3 +60,10 @@ def test_cli_writes_iocs_and_markdown(tmp_path):
     assert code == 2
     assert "203.0.113.45" in iocs.read_text()
     assert (tmp_path / "credential_harvest.md").read_text().startswith("# Phishing analysis report")
+
+
+def test_cli_accepts_folder_and_reports_missing_file(tmp_path, capsys):
+    assert main([str(SAMPLES)]) == 0
+    assert capsys.readouterr().out.count("Verdict :") == 3
+    assert main([str(tmp_path)]) == 1
+    assert main([str(tmp_path / "missing.eml")]) == 1
